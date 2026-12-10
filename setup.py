@@ -20,7 +20,6 @@ setup(
     entry_points={
         'console_scripts': [
             'control_history_node = trc_logging.control_history_node:main',
-            'telemetry_node = trc_logging.telemetry_node:main',
         ],
     },
 )

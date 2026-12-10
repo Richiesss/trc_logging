@@ -1,6 +1,6 @@
 # trc_logging
 
-大会提出用の制御履歴の記録と、車体状態の集約（/telemetry/state）
+大会提出用の制御履歴の記録（車体状態の集約 /telemetry/state は trc_telemetry）
 
 鳥取ローバーチャレンジ 2027 のローバーのソフトの 1 機能（ROS 2 Jazzy）。
 ワークスペースのそろえ方・ほかの機能とのつなぎ方（I/F 表）・試験の回し方は [trc2027-rover](https://github.com/Richiesss/trc2027-rover) を参照。
