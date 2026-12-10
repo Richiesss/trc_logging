@@ -5,13 +5,13 @@
 （空欄があれば「その時間はセンサが止まっていた」と後から分かる）。
 
 購読:
-  /gps/filtered     sensor_msgs/NavSatFix  推定位置（緯度経度）
-  /odometry/global  nav_msgs/Odometry      map 座標の位置と速さ
-  /heading/imu      sensor_msgs/Imu        ENU 基準の向き（heading_init の出力）
-  /gnss/quality     std_msgs/UInt8         RTK の状態
+  /localization/gps/filtered     sensor_msgs/NavSatFix  推定位置（緯度経度）
+  /localization/odometry/global  nav_msgs/Odometry      map 座標の位置と速さ
+  /localization/heading/imu      sensor_msgs/Imu        ENU 基準の向き（heading_init の出力）
+  /localization/gnss/quality     std_msgs/UInt8         RTK の状態
   /cmd_vel          geometry_msgs/TwistStamped  制御指令（駆動指令の選択が選んだ最終の指令）
   /drive/mode       trc_msgs/DriveMode     走行モード（AUTO / TELEOP / STOP）
-  /mission/status   std_msgs/String        ミッションの状態（mission_node が出す。任意）
+  /navigation/mission/status   std_msgs/String        ミッションの状態（mission_node が出す。任意）
 出力:
   ~/trc2027/logs/control_history_YYYYmmdd_HHMMSS.csv（1行ごとに書き出すので、電源が落ちても残る）
 """
@@ -57,15 +57,15 @@ class ControlHistoryNode(Node):
         self.cmd_time = None
         self.mode = None
 
-        self.create_subscription(NavSatFix, '/gps/filtered', self.on_fix, 10)
-        self.create_subscription(Odometry, '/odometry/global', self.on_odom, 10)
-        self.create_subscription(Imu, '/heading/imu', self.on_heading, 10)
-        self.create_subscription(UInt8, '/gnss/quality', self.on_quality, 10)
+        self.create_subscription(NavSatFix, '/localization/gps/filtered', self.on_fix, 10)
+        self.create_subscription(Odometry, '/localization/odometry/global', self.on_odom, 10)
+        self.create_subscription(Imu, '/localization/heading/imu', self.on_heading, 10)
+        self.create_subscription(UInt8, '/localization/gnss/quality', self.on_quality, 10)
         self.create_subscription(TwistStamped, cmd_topic, self.on_cmd, 10)
         self.create_subscription(DriveMode, '/drive/mode', self.on_mode,
                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.mission = None
-        self.create_subscription(String, '/mission/status', self.on_mission,
+        self.create_subscription(String, '/navigation/mission/status', self.on_mission,
                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
 
         os.makedirs(out_dir, exist_ok=True)

@@ -20,7 +20,7 @@ COLUMNS = [
     'cmd_angular',     # 制御指令：旋回の速さ [rad/s]
     'cmd_age_sec',     # 最後に制御指令を受け取ってからの時間 [s]
     'control_mode',    # 走行モード（/drive/mode：auto / teleop / stop。送られていなければ空欄）
-    'mission_status',  # ミッションの状態（/mission/status。例「CP1 の奥（通過） に着きました（2/5）」）
+    'mission_status',  # ミッションの状態（/navigation/mission/status。例「CP1 の奥（通過） に着きました（2/5）」）
 ]
 
 
